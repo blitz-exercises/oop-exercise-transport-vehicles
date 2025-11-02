@@ -1,0 +1,22 @@
+# Solution folder
+solution/
+
+# Maven build artifacts
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+

@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Be concise and focus on critical issues only"
+early_access: false
+enable_free_tier: true
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: '@coderabbitai summary'
+  auto_title_placeholder: '@coderabbitai'
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  path_filters:
+    - "src/**"
+  path_instructions:
+    - path: "src/main/java/**"
+      instructions: |
+        nl.blitz.oop.transport exercise — apply these during review:
+        
+        • Package hygiene
+          - All classes declare: package nl.blitz.oop.transport;
+        
+        • Files / Classes
+          - Ensure files exist:
+              src/main/java/nl/blitz/oop/transport/Vehicle.java
+              src/main/java/nl/blitz/oop/transport/Car.java
+              src/main/java/nl/blitz/oop/transport/Bicycle.java
+              src/main/java/nl/blitz/oop/transport/Bus.java
+              src/main/java/nl/blitz/oop/transport/Demo.java
+          - Vehicle.java declares: public abstract class Vehicle
+          - Car/Bicycle/Bus extend Vehicle
+          - Demo.java declares: public class Demo with public static void main(String[] args)
+        
+        • Abstract contract
+          - Vehicle declares abstract methods:
+              public abstract String fuelType();
+              public abstract String move();
+              public abstract double rangeKm();
+              public abstract int maxPassengers();
+          - Vehicle provides:
+              - constructor Vehicle(String, double)
+              - getters getModel(), getWeightKg()
+              - printSpec() returning a single-line spec
+        
+        • Encapsulation
+          - All fields in Vehicle and subclasses are private
+          - No public mutable fields anywhere under nl.blitz.oop.transport
+        
+        • Constructor signatures (presence)
+          - Vehicle(String, double)
+          - Car(String, double, double, double, int)
+          - Bicycle(String, double, boolean)
+          - Bus(String, double, double, double, int)
+        
+        • Validation expectations (behavioral)
+          - Constructors should validate inputs and throw IllegalArgumentException on invalid data
+            (e.g., blank model, non-positive weight, non-positive capacities/consumption, seats <= 0).
+            Exact messages not enforced.
+        
+        • Implementation (must be present; no placeholders)
+          - Vehicle.getModel(), Vehicle.getWeightKg(), Vehicle.printSpec() must be implemented
+          - All subclass overrides must be implemented
+          - Methods must NOT throw UnsupportedOperationException
+        
+        • Polymorphism in Demo
+          - Demo.main constructs a List<Vehicle>
+          - Adds mixed Vehicle types (Car, Bicycle, Bus)
+          - Iterates and prints per-vehicle data by calling the Vehicle API (no instanceof checks)
+
+auto_review:
+  enabled: true
+  auto_incremental_review: true
+  ignore_title_keywords: ["wip", "draft"]
+  labels: []
+  drafts: false
+  base_branches: []
+
+pre_merge_checks:
+  title:
+    mode: warning
+    requirements: "Title should be concise and descriptive"
+  description:
+    mode: warning
+  issue_assessment:
+    mode: warning
+  custom_checks:
+    - mode: error
+      name: "Files exist"
+      instructions: >
+        Fail if any required file is missing or mislocated.
+    - mode: error
+      name: "Package hygiene"
+      instructions: >
+        Fail if any class does not declare 'package nl.blitz.oop.transport;'.
+    - mode: error
+      name: "Abstract contract present"
+      instructions: >
+        Fail if Vehicle is not abstract or if required abstract methods are missing.
+    - mode: error
+      name: "Inheritance structure"
+      instructions: >
+        Fail if Car, Bicycle, or Bus do not contain 'extends Vehicle'.
+    - mode: error
+      name: "Encapsulation"
+      instructions: >
+        Fail if any field in this package is public and mutable.
+    - mode: error
+      name: "Constructor presence and validation"
+      instructions: >
+        Fail if any listed constructor signature is missing.
+        Fail if constructors do not perform reasonable validation and throw IllegalArgumentException when invalid.
+    - mode: error
+      name: "No placeholders"
+      instructions: >
+        Fail if any method in Vehicle or its subclasses throws UnsupportedOperationException
+        or is clearly left unimplemented.
+    - mode: error
+      name: "Polymorphism in Demo"
+      instructions: >
+        Fail if Demo.main does not create a List<Vehicle>, add mixed vehicles,
+        and print info using Vehicle methods without instanceof checks.
+
+tools:
+  github-checks:
+    enabled: true
+    timeout_ms: 90000
+  markdownlint:
+    enabled: true
+  yamllint:
+    enabled: true
+  gitleaks:
+    enabled: true
+  pmd:
+    enabled: true
+  semgrep:
+    enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "**/.cursorrules"
+      - "**/CODING_STANDARDS.md"
+
+code_generation:
+  docstrings:
+    language: en-US
+  unit_tests:
+    path_instructions: []
+
