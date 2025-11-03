@@ -2,7 +2,12 @@
 
 ## Story
 
-Eindhoven is preparing for its first "Move Smart" festival: a day-long event where families can try out different ways to travel across the city's new car-free boulevards. The city wants a single announcer system to present every vehicle—no matter the type—and to compute simple metrics like estimated range and passenger capacity without special-casing each model. The system must be future-proof: today it will handle cars, bicycles, and buses; tomorrow it might include electric scooters, cargo bikes, or hydrogen shuttles. City Hall insists on one contract for all vehicles, so the announcer can treat them uniformly.
+Eindhoven is preparing for its first "Move Smart" festival: a day-long event where families can try out different 
+ways to travel across the city's new car-free boulevards. The city wants a single announcer system to present every 
+vehicle—no matter the type—and to compute simple metrics like estimated range and passenger capacity without 
+special-casing each model. The system must be future-proof: today it will handle cars, bicycles, and buses; tomorrow 
+it might include electric scooters, cargo bikes, or hydrogen shuttles. City Hall insists on one contract for all 
+vehicles, so the announcer can treat them uniformly.
 
 The festival director describes the constraints:
 
@@ -16,15 +21,19 @@ The festival director describes the constraints:
   ```
   Model: CityRunner | Weight: 1450.0 kg | Fuel: gasoline | Range: 650.0 km | Seats: 5 | Moves: drives
   ```
-- Cars in Eindhoven provide fuel tank size (L) and consumption per 100 km; city engineers expect realistic values and proper validation.
-- Bicycles declare whether they have gears (yes/no). They use human power; range is a planning number for family routes, not infinite.
+- Cars in Eindhoven provide fuel tank size (L) and consumption per 100 km; city engineers expect realistic values 
+and proper validation.
+- Bicycles declare whether they have gears (yes/no). They use human power; range is a planning number for family 
+routes, not infinite.
 - Buses store tank size (L), consumption per 100 km, and seat count; the announcer must use the same uniform questions.
 - The system must be extensible—new vehicle types should "just work" if they honor the same contract.
-- The festival team will load a mixed list of vehicles and expects consistent output without type checks or special branches.
+- The festival team will load a mixed list of vehicles and expects consistent output without type checks or 
+special branches.
 
 ## Requirements
 
-Your mission: design a small object model that the announcer can rely on—strict validation, a single abstract contract, and concrete vehicles that compute their own details. The announcer must only know "it's a vehicle."
+Your mission: design a small object model that the announcer can rely on—strict validation, a single abstract 
+contract, and concrete vehicles that compute their own details. The announcer must only know "it's a vehicle."
 
 ### Technical Requirements
 
