@@ -11,31 +11,40 @@ public class Car extends Vehicle {
     public Car(String model, double weightKg, double tankLiters, double litersPer100km, int seats) {
 
         super(model, weightKg);
-
+        if (tankLiters <= 0) {
+            throw new IllegalArgumentException("Tank liters must be more than 0");
+        } else if (litersPer100km <= 0) {
+            throw new IllegalArgumentException("Liters per 100 km liters must be more than 0");
+        } else if (seats <= 0) {
+            throw new IllegalArgumentException("seats must be more than 0");
+        }
+        this.tankLiters = tankLiters;
+        this.litersPer100km = litersPer100km;
+        this.seats = seats;
     }
 
     @Override
 
     public String fuelType() {
-        return null;
+        return "gasoline";
     }
 
     @Override
 
     public String move() {
-        return null;
+        return "drives";
     }
 
     @Override
 
     public double rangeKm() {
-        return 0;
+        return ((this.tankLiters / this.litersPer100km) * 100);
     }
 
     @Override
 
     public int maxPassengers() {
-        return 0;
+        return this.seats;
     }
 
 }
